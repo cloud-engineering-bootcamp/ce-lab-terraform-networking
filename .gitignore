@@ -1,1 +1,48 @@
-*.pem
+# -----------------------------
+# OS FILES
+# -----------------------------
+.DS_Store
+Thumbs.db
+
+# -----------------------------
+# IDE / EDITOR FILES
+# -----------------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# -----------------------------
+# ENVIRONMENT FILES
+# -----------------------------
+.env
+.env.*
+*.log
+
+# -----------------------------
+# TERRAFORM
+# -----------------------------
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraform.lock.hcl
+
+# -----------------------------
+# NODE
+# -----------------------------
+node_modules/
+dist/
+build/
+
+# -----------------------------
+# PYTHON
+# -----------------------------
+__pycache__/
+*.pyc
+venv/
+.env/*.pem
