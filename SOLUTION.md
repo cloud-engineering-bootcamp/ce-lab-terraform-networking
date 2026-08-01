@@ -23,18 +23,18 @@ Apply complete! Resources: 25 added, 0 changed, 0 destroyed.
 
 ### Infrastructure summary
 
-| Component | Quantity | Purpose |
-|---|---:|---|
-| VPC | 1 | Main isolated network, `10.0.0.0/16` |
-| Availability Zones | 3 | High availability across `us-east-1a`, `us-east-1b`, and `us-east-1c` |
-| Public subnets | 3 | Web/load-balancer tier |
-| Private subnets | 3 | Application tier |
-| Database subnets | 3 | Isolated data tier |
-| Internet Gateway | 1 | Internet connectivity for public subnets |
-| NAT Gateway | 1 | Outbound internet for private subnets in the development configuration |
-| Elastic IP | 1 | Public address assigned to the NAT Gateway |
-| Route tables | 3 | Public, private, and database routing |
-| Route-table associations | 9 | Associates each subnet with its intended route table |
+| Component                | Quantity | Purpose                                                                    |
+| ------------------------ | -------: | -------------------------------------------------------------------------- |
+| VPC                      |        1 | Main isolated network,`10.0.0.0/16`                                      |
+| Availability Zones       |        3 | High availability across`us-east-1a`, `us-east-1b`, and `us-east-1c` |
+| Public subnets           |        3 | Web/load-balancer tier                                                     |
+| Private subnets          |        3 | Application tier                                                           |
+| Database subnets         |        3 | Isolated data tier                                                         |
+| Internet Gateway         |        1 | Internet connectivity for public subnets                                   |
+| NAT Gateway              |        1 | Outbound internet for private subnets in the development configuration     |
+| Elastic IP               |        1 | Public address assigned to the NAT Gateway                                 |
+| Route tables             |        3 | Public, private, and database routing                                      |
+| Route-table associations |        9 | Associates each subnet with its intended route table                       |
 
 The optional custom Network ACL section was not required for the successful core deployment.
 
@@ -432,12 +432,12 @@ terraform plan
 
 ### Command purposes
 
-| Command | Purpose |
-|---|---|
-| `terraform init` | Downloads the AWS provider and initializes the working directory |
-| `terraform fmt` | Applies standard Terraform formatting |
-| `terraform validate` | Checks configuration syntax and internal references |
-| `terraform plan` | Displays the infrastructure changes before deployment |
+| Command                | Purpose                                                          |
+| ---------------------- | ---------------------------------------------------------------- |
+| `terraform init`     | Downloads the AWS provider and initializes the working directory |
+| `terraform fmt`      | Applies standard Terraform formatting                            |
+| `terraform validate` | Checks configuration syntax and internal references              |
+| `terraform plan`     | Displays the infrastructure changes before deployment            |
 
 The final validation result was successful:
 
@@ -463,15 +463,15 @@ The deployment result confirmed that 25 resources were created:
 
 These values were produced by the successful deployment and should be retained for the next lab:
 
-| Output | Deployed value |
-|---|---|
-| VPC ID | `vpc-0f8951e14256f8ec2` |
-| VPC CIDR | `10.0.0.0/16` |
-| Availability Zones | `us-east-1a`, `us-east-1b`, `us-east-1c` |
-| NAT Gateway public IP | `34.227.196.122` |
-| Public subnet count | 3 |
-| Private subnet count | 3 |
-| Database subnet count | 3 |
+| Output                | Deployed value                                 |
+| --------------------- | ---------------------------------------------- |
+| VPC ID                | `vpc-0f8951e14256f8ec2`                      |
+| VPC CIDR              | `10.0.0.0/16`                                |
+| Availability Zones    | `us-east-1a`, `us-east-1b`, `us-east-1c` |
+| NAT Gateway public IP | `34.227.196.122`                             |
+| Public subnet count   | 3                                              |
+| Private subnet count  | 3                                              |
+| Database subnet count | 3                                              |
 
 Terraform also returned the generated IDs for every public, private, and database subnet. The exact IDs remain available through the Terraform state and can be retrieved at any time with:
 
@@ -606,24 +606,24 @@ Trade-off:
 
 ### Recommendation
 
-| Environment | Recommended configuration |
-|---|---|
-| Development/testing | Single NAT Gateway |
-| Production | One NAT Gateway per Availability Zone |
+| Environment         | Recommended configuration             |
+| ------------------- | ------------------------------------- |
+| Development/testing | Single NAT Gateway                    |
+| Production          | One NAT Gateway per Availability Zone |
 
 The listed costs are estimates from the lab instructions and can vary by AWS Region, usage, and current AWS pricing.
 
 ## 13. Manual Process Compared with Terraform
 
-| Area | Manual AWS Console process | Terraform process |
-|---|---|---|
-| Deployment time | Approximately 45 minutes | Approximately 5 minutes after configuration |
-| Repeatability | Requires repeating console steps | Recreated from the same code |
-| Version control | No native configuration history | Terraform files can be committed to Git |
-| Review | Changes are difficult to compare | `terraform plan` shows intended changes |
-| Consistency | More vulnerable to human error | Consistent naming, CIDRs, and associations |
-| Scaling | Additional resources require more manual work | Controlled with variables and `count` |
-| Cleanup | Resources must be located and deleted manually | `terraform destroy` removes managed resources |
+| Area            | Manual AWS Console process                     | Terraform process                               |
+| --------------- | ---------------------------------------------- | ----------------------------------------------- |
+| Deployment time | Approximately 45 minutes                       | Approximately 5 minutes after configuration     |
+| Repeatability   | Requires repeating console steps               | Recreated from the same code                    |
+| Version control | No native configuration history                | Terraform files can be committed to Git         |
+| Review          | Changes are difficult to compare               | `terraform plan` shows intended changes       |
+| Consistency     | More vulnerable to human error                 | Consistent naming, CIDRs, and associations      |
+| Scaling         | Additional resources require more manual work  | Controlled with variables and`count`          |
+| Cleanup         | Resources must be located and deleted manually | `terraform destroy` removes managed resources |
 
 Terraform required more initial configuration, but it produced a reusable and auditable networking deployment.
 
